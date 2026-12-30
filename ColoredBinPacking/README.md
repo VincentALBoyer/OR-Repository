@@ -1,13 +1,13 @@
 # Colored Bin Packing Problem
 
-**Vincent Boyer, M. Angélica Salazar-Aguilar.** Branch-and-price for the colored bin packing problem. Submitted.
+**Vincent Boyer, M. Angélica Salazar-Aguilar.** Branch-and-price for the colored bin packing problem. arXiv:2612.42412.
+https://arxiv.org/abs/2612.42412
 
 In the colored bin packing problem, items with a size and a color are packed into the minimum number of bins of a given
 capacity, such that the items of every bin can be ordered without two consecutive items of the same color.
 
-This folder holds the instances that we can share and the best solution that we found for each of the 1947 instances of
-the paper. **The raw experimental results will be uploaded upon acceptance of the paper**, and the citation will be
-added here.
+This folder holds the instances that we can share, the best solution that we found for each of the 1947 instances of
+the paper, and the raw results of the experiments.
 
 ## Contents
 
@@ -15,6 +15,7 @@ added here.
 |---|---|
 | `Instances/` | the 477 instances that we generated (sets `U`, `Z` and `ANI`) |
 | `Solutions/` | the best solution of all 1947 instances (JSON), one folder per set, and `summary.csv` |
+| `Results/` | `results.xlsx`, the raw results of the experiments, one sheet per experiment |
 
 ## Instances
 
@@ -72,6 +73,26 @@ against their instance: items, capacity and colors.
 
 `Solutions/summary.csv` gives, for every instance, its set, number of items, capacity, bounds and whether the solution
 is proved optimal (1773 of the 1947).
+
+## Results
+
+`Results/results.xlsx` has one sheet per experiment. Its first sheet, `README`, describes every column.
+
+| Sheet | Content |
+|---|---|
+| `instances` | best bounds over all our runs and best published results, one row per instance |
+| `main_runs` | branch-and-price, three runs of 300 s on the 1947 instances |
+| `one_hour_runs` | branch-and-price, one hour on the instances left open |
+| `compact_models` | our reimplementations of the three compact models of Borges et al. (2024) on 181 instances, 300 s |
+| `pricing` | our labeling algorithm against the published code of DP1 and DP2 (Ciccarelli et al., 2026) on pricing problems of our instances |
+| `pricing_large_capacity` | our labeling algorithm with and without the rules of DP1 on the pricing problems with a capacity of 10^6 |
+| `pricing_benchmark` | our labeling algorithm against DP1 and DP2 on the benchmark of Ciccarelli et al. (2026), totals per file |
+
+The branch-and-price and the compact models ran on an Intel Core i7-11850H (2.5 GHz, 64 GB, Windows 11, frequency boost
+disabled) with Gurobi 13.0.1 and one thread per run; the pricing comparisons ran on an Intel Core i7-1165G7 (32 GB).
+Results may differ slightly from one run to another, as the heuristics are limited in time.
+
+The published results in the sheet `instances` come from the repository of da Silva et al. (2024), linked above.
 
 ## References
 
